@@ -9,6 +9,7 @@ import { useTranslator } from "../context/TranslatorContext";
 import { useRecognitionSocket } from "../hooks/useRecognitionSocket";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useWebcam } from "../hooks/useWebcam";
+import { apiUrl } from "../services/api";
 
 export default function TranslatorPage() {
   const {
@@ -340,11 +341,14 @@ export default function TranslatorPage() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", flexWrap: "wrap" }}>
               <video
-                src={`/api/media/sentence?id=${encodeURIComponent(practiceSentenceId)}`}
+                src={apiUrl(`/api/media/sentence?id=${encodeURIComponent(practiceSentenceId)}`)}
                 controls
                 loop
                 muted
                 playsInline
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
                 style={{ width: "180px", borderRadius: "8px", background: "#0f172a" }}
               />
               <div>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { apiUrl } from "../services/api";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
@@ -65,8 +66,11 @@ export default function FingerspellingControls({
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
             <img
-              src={`/api/media/alphabet/${practiceLetter || "A"}`}
+              src={apiUrl(`/api/media/alphabet/${practiceLetter || "A"}`)}
               alt={`ISL fingerspelling reference for ${practiceLetter || "A"}`}
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
               style={{ width: "88px", height: "88px", objectFit: "cover", borderRadius: "8px", border: "1px solid var(--border-subtle)" }}
             />
             <div className="muted" style={{ fontSize: "0.84rem" }}>

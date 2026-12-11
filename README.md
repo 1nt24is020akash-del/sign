@@ -32,7 +32,20 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-## Docker Deployment
+## Cloud Deployment (Vercel Frontend + Render Docker Backend)
+
+Vercel Serverless Functions have a 500 MB bundle limit, so the React + Vite frontend deploys on **Vercel** (`frontend/` root directory) while the FastAPI + MediaPipe + CPU-PyTorch + scikit-learn backend deploys on **Render** using `Dockerfile.backend` and `render.yaml`:
+
+1. **Backend (Render Docker Web Service):**
+   - Root `render.yaml` builds `Dockerfile.backend` with `backend/requirements.prod.txt` (CPU-only PyTorch and `opencv-python-headless`) and tracked `models/`.
+   - Environment variables: `CORS_ORIGINS` and `WS_ALLOWED_ORIGINS` (e.g. `https://your-app.vercel.app,https://*.vercel.app`).
+2. **Frontend (Vercel):**
+   - Set **Root Directory** to `frontend` (`frontend/vercel.json` handles Vite SPA rewrites).
+   - Environment variables:
+     - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`
+     - `VITE_WS_BASE_URL=wss://<your-render-service>.onrender.com`
+
+## Local Docker Deployment
 
 ```bash
 docker compose up --build

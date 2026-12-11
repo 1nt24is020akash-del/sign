@@ -10,7 +10,7 @@ from typing import Any, Dict, Tuple
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
-from app.config import settings
+from app.config import origin_matches, settings
 from app.schemas.messages import (
     RecognitionMode,
     WSControlMessage,
@@ -28,9 +28,7 @@ def _origin_allowed(websocket: WebSocket) -> bool:
     if not origin:
         # Allow local non-browser clients (e.g., pytest / TestClient) when no Origin header
         return True
-    if "*" in settings.ws_allowed_origins:
-        return True
-    return origin in settings.ws_allowed_origins
+    return origin_matches(origin, settings.ws_allowed_origins)
 
 
 def _process_continuous_frame(

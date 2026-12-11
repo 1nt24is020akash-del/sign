@@ -1,7 +1,8 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
-function apiUrl(path) {
-  return `${API_BASE}${path}`;
+export function apiUrl(path) {
+  if (!path) return path;
+  return `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export async function fetchHealth() {

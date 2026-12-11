@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import StatusBadge from "../components/StatusBadge";
-import { fetchVocabulary } from "../services/api";
+import { apiUrl, fetchVocabulary } from "../services/api";
 
 export default function VocabularyPage() {
   const [vocab, setVocab] = useState(null);
@@ -101,7 +101,7 @@ export default function VocabularyPage() {
             <div style={{ marginTop: "0.85rem", maxWidth: "460px" }}>
               <video
                 key={activeSentence.video_url}
-                src={activeSentence.video_url}
+                src={apiUrl(activeSentence.video_url)}
                 controls
                 autoPlay
                 loop
@@ -123,7 +123,7 @@ export default function VocabularyPage() {
             <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
               {activeLetter.image_available && (
                 <img
-                  src={activeLetter.image_url}
+                  src={apiUrl(activeLetter.image_url)}
                   alt={`ISL fingerspelling reference for letter ${activeLetter.letter}`}
                   style={{ width: "140px", height: "140px", objectFit: "cover", borderRadius: "10px", border: "1px solid var(--border-subtle)" }}
                 />
@@ -243,7 +243,7 @@ export default function VocabularyPage() {
                   >
                     {item.image_available && (
                       <img
-                        src={item.image_url}
+                        src={apiUrl(item.image_url)}
                         alt={`ISL letter ${item.letter}`}
                         loading="lazy"
                         style={{ width: "100%", height: "62px", objectFit: "cover", borderRadius: "6px", marginBottom: "0.3rem" }}

@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import router as api_router
-from app.config import settings
+from app.config import settings, split_cors_origins
 from app.recognition.continuous.inference import ContinuousRecognizer
 from app.recognition.fingerspelling.classifier import FingerspellingPrimaryClassifier
 from app.recognition.fingerspelling.specialist_router import AdaptiveSpecialistRouter
@@ -129,9 +129,11 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    exact_origins, origin_regex = split_cors_origins(settings.cors_origins)
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.cors_origins,
+        allow_origins=exact_origins,
+        allow_origin_regex=origin_regex,
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["*"],

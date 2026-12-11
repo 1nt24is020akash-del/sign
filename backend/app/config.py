@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import fnmatch
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List
+from typing import List, Optional, Tuple
 
 from dotenv import load_dotenv
 
@@ -14,7 +16,35 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 
 def _split_csv(value: str) -> List[str]:
-    return [item.strip() for item in value.split(",") if item.strip()]
+    return [item.strip().rstrip("/") for item in value.split(",") if item.strip()]
+
+
+def origin_matches(origin: str, patterns: List[str]) -> bool:
+    """Match an Origin header against exact origins or wildcard patterns (e.g. https://*.vercel.app)."""
+    normalized = origin.strip().rstrip("/")
+    for pattern in patterns:
+        clean = pattern.strip().rstrip("/")
+        if clean == "*" or normalized == clean:
+            return True
+        if "*" in clean and fnmatch.fnmatchcase(normalized, clean):
+            return True
+    return False
+
+
+def split_cors_origins(patterns: List[str]) -> Tuple[List[str], Optional[str]]:
+    """Split exact origins and wildcard patterns into CORSMiddleware arguments."""
+    exact: List[str] = []
+    regex_parts: List[str] = []
+    for raw in patterns:
+        clean = raw.strip().rstrip("/")
+        if not clean:
+            continue
+        if "*" in clean:
+            regex_parts.append("^" + re.escape(clean).replace(r"\*", "[^/]+") + "$")
+        else:
+            exact.append(clean)
+    regex = "|".join(regex_parts) if regex_parts else None
+    return exact, regex
 
 
 def _resolve_path(raw: str) -> Path:

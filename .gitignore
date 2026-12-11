@@ -12,7 +12,7 @@ __pycache__/
 .env
 .env.local
 
-# Datasets & large binary model weights
+# Datasets & large/intermediate binary model weights
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
@@ -20,11 +20,17 @@ data/processed/*
 models/continuous/*.pth
 models/continuous/*.pt
 models/continuous/*.npz
+!models/continuous/bigru_ctc.pth
 models/fingerspelling/**/*.joblib
 models/fingerspelling/**/*.pkl
 models/fingerspelling/**/*.npz
+!models/fingerspelling/rf_primary.joblib
+!models/fingerspelling/specialists/*.joblib
 models/mediapipe/*.task
+!models/mediapipe/hand_landmarker.task
+!models/mediapipe/holistic_landmarker.task
 models_backup_v1/
+models/metadata/*_v2.json
 !models/continuous/.gitkeep
 !models/fingerspelling/.gitkeep
 !models/metadata/.gitkeep
