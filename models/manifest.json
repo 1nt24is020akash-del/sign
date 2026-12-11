@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Real-Time Indian Sign Language Translator",
+  "institution": "Sir M. Visvesvaraya Institute of Technology",
+  "department": "Information Science and Engineering",
+  "continuous": {
+    "dataset": "ISL-CSLTR",
+    "reported_corpus": {
+      "mapped_videos": 687,
+      "sentence_labels": 101,
+      "original_videos": 700,
+      "original_sentences": 100
+    },
+    "architecture": "BiGRU+CTC",
+    "feature_dim": 228,
+    "feature_layout": {
+      "left_hand_xyz": [0, 63],
+      "right_hand_xyz": [63, 126],
+      "pose_xyz": [126, 225],
+      "presence_flags": [225, 228],
+      "presence_order": ["left_hand_present", "right_hand_present", "pose_present"]
+    },
+    "normalisation": "shoulder_centered_scale_v1",
+    "max_seq_len": 256,
+    "checkpoint_path": "models/continuous/bigru_ctc.pth",
+    "vocab_path": "models/metadata/continuous_vocab.json",
+    "blank_index": 0
+  },
+  "fingerspelling": {
+    "dataset": "RealSign ISL",
+    "reported_corpus": {
+      "total_images": 25977,
+      "classes": 26,
+      "extracted_training_samples": 15598,
+      "augmented_training_samples": 31196
+    },
+    "architecture": "RandomForest+AdaptiveSpecialistRouting",
+    "feature_dim": 128,
+    "feature_layout": {
+      "hand_1_xyz": [0, 63],
+      "hand_2_xyz": [63, 126],
+      "presence_flags": [126, 128],
+      "presence_order": ["left_hand_present", "right_hand_present"]
+    },
+    "normalisation": "wrist_scale_depth_v1",
+    "primary_model_path": "models/fingerspelling/rf_primary.joblib",
+    "specialists_dir": "models/fingerspelling/specialists",
+    "expected_specialist_count": 7,
+    "metadata_path": "models/metadata/fingerspelling_metadata.json",
+    "temporal_sampling_stride": 3
+  }
+}

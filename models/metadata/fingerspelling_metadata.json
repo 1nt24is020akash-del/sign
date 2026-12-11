@@ -1,0 +1,73 @@
+{
+  "feature_dim": 128,
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "specialist_groups": {
+    "specialist_1_bpz": [
+      "B",
+      "P",
+      "Z"
+    ],
+    "specialist_2_nqs": [
+      "N",
+      "Q",
+      "S"
+    ],
+    "specialist_3_ip": [
+      "I",
+      "P"
+    ],
+    "specialist_4_ejl": [
+      "E",
+      "J",
+      "L"
+    ],
+    "specialist_5_uvwy": [
+      "U",
+      "V",
+      "W",
+      "Y"
+    ],
+    "specialist_6_fjtx": [
+      "F",
+      "J",
+      "T",
+      "X"
+    ],
+    "specialist_7_hmny": [
+      "H",
+      "M",
+      "N",
+      "Y"
+    ]
+  },
+  "validation_accuracy": 0.8763,
+  "validation_macro_f1": 0.8693,
+  "specialist_type": "svm"
+}

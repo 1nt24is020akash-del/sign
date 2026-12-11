@@ -1,0 +1,67 @@
+{
+  "specialist_1_bpz": {
+    "classes": [
+      "B",
+      "P",
+      "Z"
+    ],
+    "val_accuracy": 0.8292,
+    "type": "svm"
+  },
+  "specialist_2_nqs": {
+    "classes": [
+      "N",
+      "Q",
+      "S"
+    ],
+    "val_accuracy": 0.7984,
+    "type": "svm"
+  },
+  "specialist_3_ip": {
+    "classes": [
+      "I",
+      "P"
+    ],
+    "val_accuracy": 1.0,
+    "type": "svm"
+  },
+  "specialist_4_ejl": {
+    "classes": [
+      "E",
+      "J",
+      "L"
+    ],
+    "val_accuracy": 0.942,
+    "type": "svm"
+  },
+  "specialist_5_uvwy": {
+    "classes": [
+      "U",
+      "V",
+      "W",
+      "Y"
+    ],
+    "val_accuracy": 0.8293,
+    "type": "svm"
+  },
+  "specialist_6_fjtx": {
+    "classes": [
+      "F",
+      "J",
+      "T",
+      "X"
+    ],
+    "val_accuracy": 0.8997,
+    "type": "svm"
+  },
+  "specialist_7_hmny": {
+    "classes": [
+      "H",
+      "M",
+      "N",
+      "Y"
+    ],
+    "val_accuracy": 0.8676,
+    "type": "svm"
+  }
+}

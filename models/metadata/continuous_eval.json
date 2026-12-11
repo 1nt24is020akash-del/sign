@@ -1,0 +1,11 @@
+{
+  "samples_evaluated": 98,
+  "wer": 0.8462,
+  "sentence_accuracy": 0.0102,
+  "mean_inference_latency_ms": 74.93,
+  "mean_hand_detection_rate": 0.758,
+  "mean_pose_detection_rate": 1.0,
+  "unique_signers_in_eval": [
+    "unknown"
+  ]
+}

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+frontend/dist/
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+
+# Datasets & large binary model weights
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/continuous/*.pth
+models/continuous/*.pt
+models/continuous/*.npz
+models/fingerspelling/**/*.joblib
+models/fingerspelling/**/*.pkl
+models/fingerspelling/**/*.npz
+models/mediapipe/*.task
+models_backup_v1/
+!models/continuous/.gitkeep
+!models/fingerspelling/.gitkeep
+!models/metadata/.gitkeep
+
+# Logs & temporary captures
+*.log
+*.mp4
+*.avi
+*.wav
+.DS_Store
+Thumbs.db
